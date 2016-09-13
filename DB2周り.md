@@ -6,7 +6,7 @@
 
 ```
 db2 CATALOG TCPIP NODE [ノード名] REMOTE [ホスト名] SERVER [ポート番号]
-db2 CATALOG DATABASE AKAKDLOG AS [データベースエイリアス] AT NODE [ノード名]
+db2 CATALOG DATABASE [リモートサーバ上のDB名] AS [データベースエイリアス] AT NODE [ノード名]
 db2 CONNECT TO [データベースエイリアス] USER [ユーザ] USING [パスワード]
 db2
 ```

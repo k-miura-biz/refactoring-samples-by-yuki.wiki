@@ -1,0 +1,14 @@
+# PK振りなおし
+
+DB2では、DROP/CREATEでできる。
+
+ここでは、「A,BのPKの間にCをはさむようなPK作り直し」を例にやってみる。
+
+```
+-- 既存のPK削除
+ALTER TABLE [TARGET_TABLE] DROP PRIMARY KEY;
+-- 新たにPKに加える C に NOT NULL 制約追加。
+ALTER TABLE [TARGET_TABLE] ALTER C SET NOT NULL;
+-- PK変更して付け直し
+ALTER TABLE [TARGET_TABLE] ADD PRIMARY KEY (A, C, B);
+```

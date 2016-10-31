@@ -42,3 +42,25 @@ db2move [データベースエイリアス] export -u [ユーザ]-p [パスワ�
 d:
 db2move [データベースエイリアス] import -u [ユーザ]-p [パスワード] 
 ```
+
+## テーブル一つのインポート
+
+対象のテーブルが無い状態で…
+
+```
+db2 IMPORT FROM [IXF形式ファイル] OF IXF REPLACE_CREATE INTO [作りたいテーブル名]
+```
+
+既存のテーブルにデータだけ流し込みたい場合
+
+```
+db2 IMPORT FROM [IXF形式ファイル] OF IXF INSERT INTO [流し込みたいテーブル名]
+```
+
+
+## テーブル一つのエクスポート
+
+```
+db2 EXPORT TO [IXF形式ファイル] OF IXF [取り出すSQL]
+```
+
